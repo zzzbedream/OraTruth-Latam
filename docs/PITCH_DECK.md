@@ -215,7 +215,7 @@ Physical price observation requires **real-world labor** — the most genuine fo
 **We have the math. We have the code. We are ready for Testnet execution in Round II.**
 
 ### Contact
-- **GitHub**: [github.com/OraTruth](https://github.com)
+- **GitHub**: [github.com/zzzbedream/OraTruth-Latam](https://github.com/zzzbedream/OraTruth-Latam)
 - **Twitter/X**: @LatAmTruthOracle
 
 > *"In a region where data is power, decentralizing that data is an act of liberation."*

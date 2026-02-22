@@ -1,0 +1,53 @@
+services:
+  # ============================================
+  # Oracle Node: Validator + Miner
+  # ============================================
+  oracle-node:
+    build: .
+    container_name: latam-oracle-node
+    volumes:
+      - .:/app
+      - bittensor-wallets:/root/.bittensor/wallets
+      - easyocr-models:/root/.oratruth/easyocr_models
+    ports:
+      - "8090:8090"
+      - "8091:8091"
+    environment:
+      - PYTHONPATH=/app
+      - NETUID=${NETUID:-1}
+      - BT_NETWORK=${BT_NETWORK:-test}
+    stdin_open: true
+    tty: true
+    command: bash
+    restart: unless-stopped
+
+  # ============================================
+  # Dashboard: Streamlit Live Monitor
+  # ============================================
+  dashboard:
+    build: .
+    container_name: latam-oracle-dashboard
+    volumes:
+      - .:/app
+      - bittensor-wallets:/root/.bittensor/wallets:ro
+    ports:
+      - "8501:8501"
+    environment:
+      - PYTHONPATH=/app
+      - NETUID=${NETUID:-1}
+      - BT_NETWORK=${BT_NETWORK:-test}
+    command: >
+      bash -c "pip install streamlit --quiet && 
+               streamlit run dashboard/app.py 
+               --server.port 8501 
+               --server.address 0.0.0.0 
+               --server.headless true
+               --theme.base dark
+               --theme.primaryColor '#667eea'"
+    depends_on:
+      - oracle-node
+    restart: unless-stopped
+
+volumes:
+  bittensor-wallets:
+  easyocr-models:

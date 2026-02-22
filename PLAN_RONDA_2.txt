@@ -1,0 +1,89 @@
+═══════════════════════════════════════════════════════════════
+🏛️ LATAM TRUTH ORACLE — PLAN RONDA 2 (A partir del 2 de Marzo)
+═══════════════════════════════════════════════════════════════
+
+REQUISITO PREVIO: Haber pasado la Ronda I (Ideathon) con tu video demo.
+
+═══════════════════════════════════════════════════════════════
+📅 DÍA 1 — Sprint 1: Auto-Miner (Farmeo de TAO)
+═══════════════════════════════════════════════════════════════
+
+PROMPT PARA COPILOT:
+
+"Actúa como DevOps Engineer para Bittensor. Necesito un script 
+scripts/auto_faucet.sh que automatice la obtención de TAO de prueba 
+(testnet faucet).
+
+El script debe:
+1. Ejecutar `btcli wallet faucet --subtensor.network test` en loop
+2. Reintentar automáticamente cuando falle (los faucets tienen rate limits)
+3. Logging con timestamp de cada intento exitoso/fallido
+4. Acumular al menos 1000 τ de prueba antes de parar
+5. Ser robusto contra desconexiones
+
+Déjalo corriendo toda la noche para acumular miles de TAO de prueba."
+
+ACCIÓN: Ejecutar el script y dejarlo corriendo overnight.
+META: Acumular >5,000 τ de prueba.
+
+═══════════════════════════════════════════════════════════════
+📅 DÍA 2 — Sprint 3: La Flota Fantasma (Registro + Mineros)
+═══════════════════════════════════════════════════════════════
+
+PROMPT PARA COPILOT:
+
+"Actúa como Blockchain Engineer. Escríbeme un script en Python 
+scripts/spawn_miners.sh que haga lo siguiente:
+
+1. Registre mi subred en la testnet de Bittensor usando btcli
+2. Cree 10 wallets de mineros (coldkey/hotkey pairs) automáticamente
+3. Registre cada minero en mi subred
+4. Lance instancias del miner.py para cada wallet en paralelo
+5. Monitoree que todos los procesos estén corriendo
+
+El script debe manejar errores y reintentar registros fallidos.
+Incluye un modo --dry-run para verificar antes de ejecutar."
+
+ACCIÓN: 
+  1. btcli subnet create --subtensor.network test
+  2. Anotar el netuid asignado
+  3. Ejecutar el script con el netuid
+
+═══════════════════════════════════════════════════════════════
+📅 DÍA 3 — Sprint 2: Dashboard Web3 Nativo (Conexión Real)
+═══════════════════════════════════════════════════════════════
+
+PROMPT PARA COPILOT:
+
+"Actúa como Frontend Web3 Engineer. Modifica el dashboard 
+dashboard/app.py para conectarse a la blockchain real de Bittensor.
+
+Cambios necesarios:
+1. Importar bittensor y crear subtensor connection a testnet
+2. Reemplazar datos ficticios con llamadas reales:
+   - subtensor.metagraph(netuid=MI_NETUID)
+   - Obtener stake, trust, emission de cada neurona
+3. Usar @st.cache_data(ttl=60) para cachear las consultas
+4. Mantener el mismo diseño visual dark theme
+5. Añadir selector de netuid en el sidebar
+6. Auto-refresh cada 60 segundos con st.rerun()
+
+No debe romper si la conexión falla — mostrar datos cached."
+
+ACCIÓN: Actualizar el dashboard y verificar que los datos reales aparezcan.
+
+═══════════════════════════════════════════════════════════════
+📋 CHECKLIST RONDA 2
+═══════════════════════════════════════════════════════════════
+
+[ ] TAO de prueba acumulado (>5,000 τ)
+[ ] Subred registrada en testnet (netuid anotado)
+[ ] Mineros registrados y corriendo (10 instancias)
+[ ] Validator corriendo y asignando rewards
+[ ] Dashboard conectado a blockchain real
+[ ] Video actualizado con datos reales
+[ ] Documentación actualizada
+
+═══════════════════════════════════════════════════════════════
+🏆 OBJETIVO FINAL: Competir por los $10,000 USD
+═══════════════════════════════════════════════════════════════

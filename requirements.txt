@@ -1,0 +1,18 @@
+# Bittensor core
+bittensor>=6.0.0
+
+# Data & Visualization
+rich>=13.0.0
+pydantic>=2.0.0
+numpy>=1.24.0
+pandas>=2.0.0
+
+# OCR (torch installed separately as CPU-only in Dockerfile)
+easyocr>=1.7.0
+Pillow>=10.0.0
+
+# Web requests
+requests>=2.31.0
+
+# Dashboard
+streamlit>=1.30.0
